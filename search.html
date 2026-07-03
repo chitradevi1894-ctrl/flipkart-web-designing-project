@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flipkart Style Search</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f1f3f6;
+    }
+
+    .navbar {
+      background-color: #2874f0;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .logo {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      margin-right: 30px;
+    }
+
+    .search-box {
+      flex-grow: 1;
+      display: flex;
+    }
+
+    .search-box input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 2px 0 0 2px;
+    }
+
+    .search-box button {
+      padding: 10px 15px;
+      background-color: #ffdf00;
+      border: none;
+      border-radius: 0 2px 2px 0;
+      cursor: pointer;
+    }
+
+    .search-box button:hover {
+      background-color: #ffc107;
+    }
+
+    .search-results {
+      border-radius: 300px;
+      width: 400px;
+      height: 500px;
+      padding: 40px;
+    }
+
+    .product {
+      background: white;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .product img {
+      width: 100px;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .product-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-info h3 {
+      margin: 0;
+    }
+
+    .product-info span {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">Flipkart</div>
+    <form class="search-box" action="search.html" method="GET">
+      <input type="text" name="q" placeholder="Search for products, brands and more" value="">
+      <button type="submit">🔍</button>
+    </form>
+  </div>
+
+  <div class="search-results" id="search-results">
+    <h2>Search Results</h2>
+  </div>
+
+  <script>
+       const products = [
+    {
+     name: "Handbag",
+       price: "₹4,999",
+       image: "file:///Users/mathan/Documents/chitra/flipkart/handbag.jpg"
+     },
+   {
+       name: "Shirt",
+       price: "₹2,499",
+       image: "file:///Users/mathan/Documents/flipkart/images/shirt.jpg"
+     },
+     {
+       name: "Lipstick",
+       price: "₹49,999",
+       image: "file:///Users/mathan/Documents/flipkart/images/lipstick.png"
+     },
+   {
+       name: "Soap",
+       price: "₹1,999",
+       image: "file:///Users/mathan/Documents/flipkart/images/soap.png"
+     },
+     {
+       name: "Printer",
+       price: "₹11,999",
+       image: "file:///Users/mathan/Documents/flipkart/printer.jpg"
+     },
+     {
+       name: "Saree",
+       price: "₹2,499",
+       image: "file:///Users/mathan/Documents/flipkart/saree2.jpg"
+   },
+   {
+       name: "Watch",
+       price: "₹49,999",
+       image: "file:///Users/mathan/Documents/flipkart/waytch2.jpg"
+     },
+   {
+      name: "Artificial Flower",
+      price: "₹1,999",
+     image: "file:///Users/mathan/Documents/chitra/flipkart/flower.jpg"
+    },
+    {
+       name: "mobiles",
+       price: "₹49,999",
+       image: "file:///Users/mathan/Documents/chitra/flipkart/mobile3.jpg"
+     },
+      
+    ];
+   
+    const container = document.getElementById("search-results");
+
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const searchTerm = urlParams.get('q')?.trim().toLowerCase() || '';
+
+    if (searchTerm === '') {
+      container.innerHTML += `<p>Please enter a search term above.</p>`;
+    } else {
+      const filteredProducts = products.filter(product =>
+        product.name.toLowerCase().includes(searchTerm)
+      );
+
+      if (filteredProducts.length === 0) {
+        container.innerHTML += `<p>No products found for "<strong>${searchTerm}</strong>"</p>`;
+      } else {
+        filteredProducts.forEach(product => {
+          const productEl = document.createElement("div");
+          productEl.className = "product";
+          productEl.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <div class="product-info">
+              <h3>${product.name}</h3>
+              <span>${product.price}</span>
+            </div>
+          `;
+          container.appendChild(productEl);
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,437 @@
+@media (max-width: 768px) {
+  .header-container {
+    flex-wrap: wrap;
+    
+  }
+
+  .search-form {
+    flex-basis: 100%;
+    margin: 10px 0;
+  }
+}
+
+.search-bar {
+  flex: 1;
+  margin: 0 20px;
+  padding: 8px;
+  max-width: 500px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.header-right a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+}
+  
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f1f3f6;
+  color: #333;
+}
+
+/* Header Styles */
+header {
+  background-color: #2874f0;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: white;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Search Bar */
+.search-form {
+  flex-grow: 1;
+  max-width: 500px;
+}
+
+.search-bar {
+  width: 100%;
+  padding: 8px 15px;
+  border-radius: 4px;
+  border: none;
+}
+
+/* Header Links */
+.login a,
+.products a,
+.cart a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 15px;
+  font-weight: 500;
+}
+
+.cart-link span {
+  font-weight: bold;
+}
+
+/* Gallery Section */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 10px;
+  background-color :lightcyan;
+  gap: 5px;
+}
+
+.item {
+  text-align: center;
+  width: 120px;
+}
+
+.item img {
+  border-radius: 5px;
+  margin-bottom: 8px;
+  transition: transform 0.3s ease;
+}
+
+.item img:hover {
+  transform: scale(1.05);
+}
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  background-color: lightyellow;
+}
+
+
+.banner-img {
+  height: 300px;
+  width: 1300px;
+  object-fit: cover;
+  margin-right: 1rem;
+  margin-top: 1rem;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-1100px);
+  }
+}
+
+Promotional Banner Text 
+.banner {
+  background-color: #ffeb3b;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.banner h1 {
+  margin: 0;
+  font-size: 36px;
+}
+
+.banner p {
+  background-color: #ffeb3b;
+  margin-top: 10px;
+  font-size: 18px;
+  max-width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 20px;
+  position: relative;
+}
+
+.marquee-content {
+  text-align: center;
+  background: #fff;
+  padding: 20px;
+}
+
+.banner-img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+.sale-banner {
+  background-color:lightyellow; /* Flipkart yellow */
+  color: #000;
+  padding: 20px 0;
+  overflow: hidden;
+  position: relative;
+  text-align: center;
+}
+
+.scrolling-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scroll-left 12s linear infinite;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(100%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.sale-banner h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.sale-banner p {
+  font-size: 18px;
+}
+
+
+.sale-banner h1 {
+  color: #2874f0;
+  font-size: 28px;
+}
+
+.sale-banner p {
+  font-size: 18px;
+  color: #555;
+}
+
+/* Product Listings */
+.product-list {
+  padding: 40px 20px;
+  background-color: #fff;
+}
+
+.product-list h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.product-list {
+  padding: 40px 20px;
+  background-color: lightcyan;
+  border-radius: 100px;
+}
+
+.product-list h2 {
+  margin-bottom: 20px;
+  color: #333;
+  color: #212121;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 2px solid #2874f0;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* Product grid layout */
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Individual product card styling */
+.product-card {
+  background-color: lightcyan;
+   border: 1px solid #e0e0e0; 
+   border-radius: 0px; 
+  padding: 16px;
+  width: 220px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+  max-width: 50%;
+  height: 50%;
+  border-radius: 0px;
+}
+
+.product-card h3 {
+  font-size: 28px;
+  margin: 10px 0 5px;
+  color: #333; 
+}
+
+.product-card p {
+  font-size: 14px;
+  color: blue;
+  margin-bottom: 8px;
+}
+
+.product-card .price {
+  font-weight: bold;
+  color: #388e3c;
+}
+
+.product-card .btn {
+  margin-top: 10px;
+  background-color: white;
+  color: white;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.product-card .btn:hover {
+  background-color: #0f5ec9;
+}
+
+
+/* Footer */
+footer {
+  background-color: #2874f0;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+}
+/* Dropdown base */
+/* .dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 35px;
+  left: 0;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  z-index: 999;
+}
+
+.dropdown-content li {
+  list-style: none;
+}
+
+.dropdown-content li a {
+  display: block;
+  padding: 10px 15px;
+  color: #333;
+  text-decoration: none;
+}
+
+.dropdown-content li a:hover {
+  background-color: #f0f0f0;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+
+} */
+/* Base styles */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Container item */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* The dropdown link */
+.dropdown .more-link {
+  display: inline-block;
+  padding: 10px 15px;
+  background-color: #2874f0;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+/* Hover effect */
+.dropdown .more-link:hover {
+  background-color: #0b60d6;
+}
+
+/* Dropdown content */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 150px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  z-index: 1000;
+  border-radius: 4px;
+  top: 100%;
+  left: 0;
+}
+
+/* Dropdown items */
+.dropdown-content li a {
+  color: #333;
+  padding: 10px 12px;
+  text-decoration: none;
+  display: block;
+}
+
+/* Hover on dropdown item */
+.dropdown-content li a:hover {
+  background-color: #f0f0f0;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+
+
+
+
+
+
+
+
+    

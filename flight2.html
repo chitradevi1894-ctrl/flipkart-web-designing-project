@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        body{
+                background-image: url(flight3.png) ;
+                display:flex;
+                justify-content: center;
+                align-items: center;
+                margin-top: 150px;
+                font-family: Arial, sans-serif;
+
+            
+            }
+            .flight{
+                background-color: skyblue;
+                padding: 40px;
+                border-radius: 30px;
+                width: 400px;
+                text-align: center;
+                box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+                color: brown;
+                 font-size: large;                
+               
+             } 
+             .welcome {
+                position:absolute;
+                font-size: 50px;
+                font-weight: bold;
+                color: brown;
+                 text-align:center;
+                margin-bottom: 10px; 
+                animation: slideText 10s linear infinite;
+           
+                 top: 20px;
+            }
+
+            @keyframes slideText {
+            50% { transform: translateX(100%); }
+            0% { transform: translateX(-100%); }
+        }
+        .thanks {
+         position: absolute;
+         bottom: 20px; /* Position from the bottom */
+         left: 0;
+         width: 100%;
+         text-align: center;
+        font-size: 38px;
+         font-weight: bold;
+         color:brown;
+         overflow: hidden;
+         white-space: nowrap;
+        }
+
+     .thanks span {
+    display: inline-block;
+    animation: slideThanks 8s linear infinite;
+     }
+
+@keyframes slideThanks {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}    
+             
+               
+                 
+            
+ 
+        
+    </style>
+</head>
+<body>
+    <div class="welcome">Welcome to Flight Booking</div>
+    <div class="thanks">
+        <span>Thanks visit again</span>
+    </div>
+    <div class="flight">
+        <label><center>Flight Booking</center></label><br><br>
+
+        <label>Destination</label>
+        <select id="destination" onchange="checkDestination()">
+            <option value="">Select the location</option>
+            <option value="India">India</option>
+            <option value="New York">New York</option>
+            <option value="China">China</option>
+        </select><br><br>
+
+        <label>Date</label>
+        <input type="date" id="flightDate"><br><br>
+
+        <label>Class</label>
+        <select id="classSelection" onchange="checkClass()">
+            <option value="">Select the class</option>
+            <option value="premium">Premium</option>
+            <option value="diamond">Diamond</option>
+            <option value="highclass">High Class</option>
+        </select><br><br>
+
+        <center><button onclick="bookFlight()">Book Now</center></button>
+        <h2 id="display"></h2>
+    </div><br><br>
+
+    
+   
+
+    <script>
+        let indiaSelected = false;
+        let premiumSelected = false;
+
+        function checkDestination() {
+            const selected = document.getElementById("destination").value;
+
+            if (selected === "India" ) {
+                // alert("India Destination selected");
+                indiaSelected = true;
+
+            } else {
+                alert("select correct destination");
+                // document.getElementById("destination").value = "India";
+            }
+        }
+
+        function checkClass() {
+            const selected = document.getElementById("classSelection").value;
+
+            if (selected === "premium" ) {
+                // alert(" Premium Class is selected");
+                premiumSelected = false;
+            } else  {
+                alert("select correct class");
+                //  document.getElementById("classSelection").value = "pr";
+            }
+        }
+        function bookFlight() {
+            const destination = document.getElementById("destination").value;
+            const date = document.getElementById("flightDate").value;
+            const classType = document.getElementById("classSelection").value;
+
+            if (!destination || !date || !classType) {
+                alert("Please fill all fields before booking.");
+                return;
+            }
+
+            if (destination === "India" && classType === "premium") {
+                alert("Your booking was successful");
+             } 
+             else {
+                alert("Booking unsuccessfully");
+            }
+        }
+
+
+        
+    </script>
+</body>
+</html>

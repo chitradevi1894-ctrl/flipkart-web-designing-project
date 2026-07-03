@@ -1,0 +1,318 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .gallery {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .item {
+      display:flex;  
+      position: relative;
+      cursor: pointer;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 110px;
+      left: 0;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 10px;
+      z-index: 10;
+    }
+
+    .dropdown img {
+      width: 100px;
+      display: block;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+
+    .buttons {
+      margin-top: 5px;
+    }
+
+    .buttons button {
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+
+ <div class="gallery"
+  <div class="item" id="appliances-item">
+    <img src="file:///Users/mathan/Documents/flipkart/applians.jpg" width="100" alt="Appliances">
+    <div>Appliances</div>
+
+    <div class="dropdown" id="appliances-dropdown">
+      <img src="file:///Users/mathan/Documents/chitra/flipkart/laptop.jpg" alt="Appliance 1" class="wishlist-img">
+      <img src="file:///Users/mathan/Documents/chitra/flipkart/laptop2.jpg" alt="Appliance 2" class="wishlist-img">
+      <img src="file:///Users/mathan/Documents/chitra/flipkart/laptop3.jpg" alt="Appliance 2" class="wishlist-img">
+    </div>
+  </div>
+</div>
+
+<script>
+  const item = document.getElementById("appliances-item");
+  const dropdown = document.getElementById("appliances-dropdown");
+
+  item.addEventListener("click", () => {
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+  });
+
+  const wishlistImages = document.querySelectorAll(".wishlist-img");
+  wishlistImages.forEach(img => {
+    img.addEventListener("click", (e) => {
+      document.querySelectorAll(".buttons").forEach(el => el.remove());
+
+      const buttonContainer = document.createElement("div");
+      buttonContainer.className = "buttons";
+      buttonContainer.innerHTML = `
+        <button onclick="alert('Added to Cart')">Add to Cart</button>
+        <button onclick="alert('Buy Now')">Buy Now</button>
+      `;
+      e.target.after(buttonContainer);
+    });
+  });
+</script>
+
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flipkart Clone Gallery</title>
+  <style>
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 800px;
+    }
+
+    .item {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .item img {
+      width: 100px;
+      height: auto;
+    }
+
+    .product-list {
+      display: none;
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      background-color: #f9f9f9;
+      max-width: 800px;
+    }
+
+    .product {
+      display: inline-block;
+      width: 180px;
+      margin: 10px;
+      text-align: center;
+      border: 1px solid #ddd;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .product img {
+      width: 100px;
+      height: 100px;
+    }
+
+    .product button {
+      margin: 5px;
+      padding: 5px 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="gallery">
+  <div class="item" onclick="toggleDropdown()">
+    <img src="laptopapp.jpg" alt="Appliances">
+    <div>laptop</div>
+  </div>
+
+  <!-- Add other categories here as needed 
+</div>
+
+<div class="product-list" id="applianceProducts">
+  <div class="product">
+    <img src="file:///Users/mathan/Documents/chitra/flipkart/laptop3.jpg." alt="laptop A">
+    <div>lenovo A</div>
+    <div>₹10,000</div>
+    <button>Add to Cart</button>
+    <button>Buy Now</button>
+  </div>
+
+  <div class="product">
+    <img src="laptop2.jpg" alt="Mobile B">
+    <div>applelaptop</div>
+    <div>₹12,000</div>
+    <button>Add to Cart</button>
+    <button>Buy Now</button>
+  </div>
+
+  <div class="product">
+    <img src="laptop.jpg" alt="Mobile C">
+    <div>avata</div>
+    <div>₹15,000</div>
+    <button>Add to Cart</button>
+    <button>Buy Now</button>
+  </div>
+
+  <div class="product">
+    <img src="laptop4.jpg" alt="Mobile D">
+    <div>microsoft</div>
+    <div>₹18,000</div>
+    <button>Add to Cart</button>
+    <button>Buy Now</button>
+  </div>
+</div>
+
+<script>
+  function toggleProducts() {
+    const dropdown = document.getElementById("applianceProducts");
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+  }
+</script>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Dropdown</title>
+  <style>
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .item {
+      margin: 20px;
+      text-align: center;
+    }
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .dropdown-button {
+      background-color: #3498db;
+      color: white;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: white;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 10px;
+      text-decoration: none;
+      color: black;
+    }
+    .dropdown-content a:hover {
+      background-color: #f1f1f1;
+    }
+    .product-display {
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 200px;
+      text-align: center;
+      display: none;
+    }
+    .product-display img {
+      width: 100px;
+      height: auto;
+    }
+    .buttons {
+      margin-top: 10px;
+    }
+    .buttons button {
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="gallery">
+  <div class="item">
+    <img src="laptop.jpg" alt="Laptop" width="100">
+    <div class="dropdown">
+      <button class="dropdown-button" onclick="toggleDropdown()">Laptop ▼</button>
+      <div class="dropdown-content" id="dropdownContent">
+        <a href="#" onclick="showProduct('laptop')">Laptop</a>
+        <a href="#" onclick="showProduct('appliance')">Appliance</a>
+        <a href="#" onclick="showProduct('tv')">TV</a>
+      </div>
+    </div>
+
+    <!-- Product display section -->
+    <div class="product-display" id="productDisplay">
+      <img id="productImage" src="" alt="">
+      <div id="productName"></div>
+      <div id="productPrice"></div>
+      <div class="buttons">
+        <button onclick="alert('Added to cart')">Add to Cart</button>
+        <button onclick="alert('Buying now')">Buy Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const productData = {
+    laptop: {
+      image: "laptop.jpg",
+      name: "HP Laptop",
+      price: "₹45,000"
+    },
+    appliance: {
+      image: "applians.jpg",  // Use a valid path
+      name: "Microwave Oven",
+      price: "₹7,999"
+    },
+    tv: {
+      image: "tv.jpg", // Use a valid path
+      name: "Samsung LED TV",
+      price: "₹23,499"
+    }
+  };
+
+  function toggleDropdown() {
+    const dropdown = document.getElementById("dropdownContent");
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+  }
+
+  function showProduct(key) {
+    const display = document.getElementById("productDisplay");
+    const data = productData[key];
+    if (data) {
+      document.getElementById("productImage").src = data.image;
+      document.getElementById("productName").textContent = data.name;
+      document.getElementById("productPrice").textContent = data.price;
+      display.style.display = "block";
+    }
+    document.getElementById("dropdownContent").style.display = "none";
+  }
+</script>
+
+</body>
+</html>

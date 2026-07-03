@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fashion Products - Flipkart Clone</title>
+  <style>
+    body {
+      background-color: url('mobilesbg.png');
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .category-label {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .product-card {
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      width: 200px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product-card img {
+      max-width: 100%;
+      border-radius: 5px;
+    }
+    .buttons button {
+      background-color: #2874f0;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      margin: 5px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .buttons button:hover {
+      background-color: #0b60d6;
+    }
+  </style>
+</head>
+<body>
+    <div class="category">
+        <div class="category-label">mobiles</div>
+        <div class="products">
+          <div class="product-card">
+            <img src="mobile6.jpg" alt="mobile11" />
+            <div class="product-name">applephone</div>
+            <div class="buttons">
+              <button onclick="addToCartFromPage(this, 'applephone',10000)">Add to Cart</button>
+              <button onclick="buyNowFrompage(this, 'applephone',10000)">Buy Now</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <img src="mobile2.jpg" alt="mobile" width="300">
+            <div class="product-name">Redmix</div>
+            <div class="buttons">
+              <button onclick="addToCartFromPage(this,'Redmix',10000)">Add to Cart</button>
+              <button onclick="buyNowFromPage(this,'Redmix',10000)">Buy Now</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <img src="mobile3.jpg" alt="mobile6" width="300">
+            <div class="product-name">Oopo</div>
+            <div class="buttons">
+              <button onclick="addToCartFrompage(this,'Oopo',30000)">Add to Cart</button>
+              <button onclick="buyNowFrompage(this,'Oopo',30000)">Buy Now</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <img src="mobile4.jpg" alt="mobile2" width="300">
+            <div class="product-name">realmex</div>
+            <div class="buttons">
+              <button onclick="addToCartFromPage(this, 'realmex', 25000)">Add to Cart</button>
+              <button onclick="buyNowFromPage(this, 'realmex', 25000)">Buy Now</button>
+            </div>
+          </div>
+        
+        </div>
+        </div>
+       <script>
+    
+      function addToCartFromPage(button, name, price) {
+      const productCard = button.closest('.product-card');
+      const image = productCard.querySelector('img').src;
+       addToCart(name, price, image);
+   }
+
+    function buyNowFromPage(button, name, price) {
+      alert(`Proceed to buy ${name} for $${price}`);
+       window.location.href = "login.html";
+    }
+  </script>
+  <script src="cart.js"></script>
+
+</body>
+</html>

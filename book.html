@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fashion Products - Flipkart Clone</title>
+  <style>
+    /* Basic styling */
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .category-label {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .product-card {
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      width: 200px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product-card img {
+      max-width: 100%;
+      border-radius: 5px;
+    }
+    .buttons button {
+      background-color: #2874f0;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      margin: 5px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .buttons button:hover {
+      background-color: #0b60d6;
+    }
+  </style>
+</head>
+<body>
+    <div class="category">
+        <div class="category-label">books</div>
+        <div class="products">
+          <div class="product-card">
+            <img src="books1.jpg" alt="boo1">
+            <div class="product-name">ATLAS</div>
+            <div class="buttons">
+              <button onclick="addToCart('ATLAS',700)">Add to Cart</button>
+              <button onclick="buyNow('ATLAS',700)">Buy Now</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <img src="book2.jpg" alt="book2">
+            <div class="product-name">Politic</div>
+            <div class="buttons">
+              <button onclick="addToCartFrompage(this,'Politic',500)">Add to Cart</button>
+              <button onclick="buyNow( this,'Politic',500)">Buy Now</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <img src="book3.jpg" alt="book3">
+            <div class="product-name">exambooks</div>
+            <div class="buttons">
+              <button onclick="addToCartFromPage(this, 'exambooks', 250)">Add to Cart</button>
+              <button onclick="buyNowFromPage(this, 'exambooks', 250)">Buy Now</button>
+            </div>
+          </div>
+        
+        </div>
+        </div>
+          
+        
+          <!-- Add more categories here similarly -->
+        
+        </div>
+        
+  
+  <script>
+    
+    function addToCartFromPage(button, name, price) {
+  const productCard = button.closest('.product-card');
+  const image = productCard.querySelector('img').src;
+  addToCart(name, price, image);
+}
+
+    function buyNowFromPage(button, name, price) {
+      alert(`Proceed to buy ${name} for $${price}`);
+      // You can redirect to login or checkout page here
+      // window.location.href = "login.html";
+    }
+  </script>
+  <script src="cart.js"></script>
+
+</body>
+</html>
